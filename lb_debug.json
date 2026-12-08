@@ -1,0 +1,308 @@
+{
+  "backendAddressPools": [
+    {
+      "backendIPConfigurations": [
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-41339789-vmss/virtualMachines/1/networkInterfaces/aks-nodepool1-41339789-vmss/ipConfigurations/ipconfig1",
+          "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+        },
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-41339789-vmss/virtualMachines/0/networkInterfaces/aks-nodepool1-41339789-vmss/ipConfigurations/ipconfig1",
+          "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+        },
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-41339789-vmss/virtualMachines/2/networkInterfaces/aks-nodepool1-41339789-vmss/ipConfigurations/ipconfig1",
+          "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+        }
+      ],
+      "etag": "W/\"65399856-1c78-4b80-9122-542600e3e634\"",
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/backendAddressPools/aksOutboundBackendPool",
+      "loadBalancerBackendAddresses": [
+        {
+          "name": "7e142d8c-472a-4c9b-be9e-6158397cb834",
+          "networkInterfaceIPConfiguration": {
+            "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-41339789-vmss/virtualMachines/1/networkInterfaces/aks-nodepool1-41339789-vmss/ipConfigurations/ipconfig1",
+            "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+          }
+        },
+        {
+          "name": "151c4ce5-edf0-4d29-8a97-067bd6d5bcdc",
+          "networkInterfaceIPConfiguration": {
+            "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-41339789-vmss/virtualMachines/0/networkInterfaces/aks-nodepool1-41339789-vmss/ipConfigurations/ipconfig1",
+            "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+          }
+        },
+        {
+          "name": "681d6f01-46ea-4823-b0e9-652cf854a518",
+          "networkInterfaceIPConfiguration": {
+            "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-41339789-vmss/virtualMachines/2/networkInterfaces/aks-nodepool1-41339789-vmss/ipConfigurations/ipconfig1",
+            "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+          }
+        }
+      ],
+      "name": "aksOutboundBackendPool",
+      "outboundRules": [
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/outboundRules/aksOutboundRule",
+          "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+        }
+      ],
+      "provisioningState": "Succeeded",
+      "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+      "type": "Microsoft.Network/loadBalancers/backendAddressPools"
+    },
+    {
+      "backendIPConfigurations": [
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-41339789-vmss/virtualMachines/1/networkInterfaces/aks-nodepool1-41339789-vmss/ipConfigurations/ipconfig1",
+          "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+        },
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-41339789-vmss/virtualMachines/0/networkInterfaces/aks-nodepool1-41339789-vmss/ipConfigurations/ipconfig1",
+          "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+        },
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-41339789-vmss/virtualMachines/2/networkInterfaces/aks-nodepool1-41339789-vmss/ipConfigurations/ipconfig1",
+          "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+        }
+      ],
+      "etag": "W/\"65399856-1c78-4b80-9122-542600e3e634\"",
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/backendAddressPools/kubernetes",
+      "loadBalancerBackendAddresses": [
+        {
+          "name": "41481ff2-14d1-402b-99c5-f490a8983047",
+          "networkInterfaceIPConfiguration": {
+            "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-41339789-vmss/virtualMachines/1/networkInterfaces/aks-nodepool1-41339789-vmss/ipConfigurations/ipconfig1",
+            "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+          }
+        },
+        {
+          "name": "fee226d2-3eef-477a-955c-2ec27ffe0ef1",
+          "networkInterfaceIPConfiguration": {
+            "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-41339789-vmss/virtualMachines/0/networkInterfaces/aks-nodepool1-41339789-vmss/ipConfigurations/ipconfig1",
+            "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+          }
+        },
+        {
+          "name": "d7542d91-f48b-4801-a38a-4aaa974c9513",
+          "networkInterfaceIPConfiguration": {
+            "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-41339789-vmss/virtualMachines/2/networkInterfaces/aks-nodepool1-41339789-vmss/ipConfigurations/ipconfig1",
+            "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+          }
+        }
+      ],
+      "loadBalancingRules": [
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/loadBalancingRules/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-80",
+          "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+        },
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/loadBalancingRules/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-443",
+          "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+        }
+      ],
+      "name": "kubernetes",
+      "provisioningState": "Succeeded",
+      "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+      "type": "Microsoft.Network/loadBalancers/backendAddressPools"
+    }
+  ],
+  "etag": "W/\"65399856-1c78-4b80-9122-542600e3e634\"",
+  "frontendIPConfigurations": [
+    {
+      "etag": "W/\"65399856-1c78-4b80-9122-542600e3e634\"",
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/frontendIPConfigurations/611f6304-b3d7-474a-83dd-7d872681f54a",
+      "name": "611f6304-b3d7-474a-83dd-7d872681f54a",
+      "outboundRules": [
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/outboundRules/aksOutboundRule",
+          "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+        }
+      ],
+      "privateIPAllocationMethod": "Dynamic",
+      "provisioningState": "Succeeded",
+      "publicIPAddress": {
+        "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/MC_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/publicIPAddresses/611f6304-b3d7-474a-83dd-7d872681f54a",
+        "resourceGroup": "MC_n8n-production-rg_n8n-production-aks_centralus"
+      },
+      "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+      "type": "Microsoft.Network/loadBalancers/frontendIPConfigurations"
+    },
+    {
+      "etag": "W/\"65399856-1c78-4b80-9122-542600e3e634\"",
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/frontendIPConfigurations/a97ebc2672eb0420fbe1b4ecb41a7d1b",
+      "loadBalancingRules": [
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/loadBalancingRules/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-80",
+          "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+        },
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/loadBalancingRules/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-443",
+          "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+        }
+      ],
+      "name": "a97ebc2672eb0420fbe1b4ecb41a7d1b",
+      "privateIPAllocationMethod": "Dynamic",
+      "provisioningState": "Succeeded",
+      "publicIPAddress": {
+        "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/n8n-production-rg/providers/Microsoft.Network/publicIPAddresses/n8n-production-static-ip",
+        "resourceGroup": "n8n-production-rg"
+      },
+      "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+      "type": "Microsoft.Network/loadBalancers/frontendIPConfigurations"
+    }
+  ],
+  "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes",
+  "inboundNatPools": [],
+  "inboundNatRules": [],
+  "loadBalancingRules": [
+    {
+      "backendAddressPool": {
+        "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/backendAddressPools/kubernetes",
+        "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+      },
+      "backendAddressPools": [
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/backendAddressPools/kubernetes",
+          "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+        }
+      ],
+      "backendPort": 80,
+      "disableOutboundSnat": true,
+      "enableFloatingIP": true,
+      "enableTcpReset": true,
+      "etag": "W/\"65399856-1c78-4b80-9122-542600e3e634\"",
+      "frontendIPConfiguration": {
+        "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/frontendIPConfigurations/a97ebc2672eb0420fbe1b4ecb41a7d1b",
+        "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+      },
+      "frontendPort": 80,
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/loadBalancingRules/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-80",
+      "idleTimeoutInMinutes": 4,
+      "loadDistribution": "Default",
+      "name": "a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-80",
+      "probe": {
+        "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/probes/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-80",
+        "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+      },
+      "protocol": "Tcp",
+      "provisioningState": "Succeeded",
+      "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+      "type": "Microsoft.Network/loadBalancers/loadBalancingRules"
+    },
+    {
+      "backendAddressPool": {
+        "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/backendAddressPools/kubernetes",
+        "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+      },
+      "backendAddressPools": [
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/backendAddressPools/kubernetes",
+          "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+        }
+      ],
+      "backendPort": 443,
+      "disableOutboundSnat": true,
+      "enableFloatingIP": true,
+      "enableTcpReset": true,
+      "etag": "W/\"65399856-1c78-4b80-9122-542600e3e634\"",
+      "frontendIPConfiguration": {
+        "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/frontendIPConfigurations/a97ebc2672eb0420fbe1b4ecb41a7d1b",
+        "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+      },
+      "frontendPort": 443,
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/loadBalancingRules/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-443",
+      "idleTimeoutInMinutes": 4,
+      "loadDistribution": "Default",
+      "name": "a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-443",
+      "probe": {
+        "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/probes/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-443",
+        "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+      },
+      "protocol": "Tcp",
+      "provisioningState": "Succeeded",
+      "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+      "type": "Microsoft.Network/loadBalancers/loadBalancingRules"
+    }
+  ],
+  "location": "centralus",
+  "name": "kubernetes",
+  "outboundRules": [
+    {
+      "allocatedOutboundPorts": 0,
+      "backendAddressPool": {
+        "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/backendAddressPools/aksOutboundBackendPool",
+        "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+      },
+      "enableTcpReset": true,
+      "etag": "W/\"65399856-1c78-4b80-9122-542600e3e634\"",
+      "frontendIPConfigurations": [
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/frontendIPConfigurations/611f6304-b3d7-474a-83dd-7d872681f54a",
+          "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+        }
+      ],
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/outboundRules/aksOutboundRule",
+      "idleTimeoutInMinutes": 30,
+      "name": "aksOutboundRule",
+      "protocol": "All",
+      "provisioningState": "Succeeded",
+      "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+      "type": "Microsoft.Network/loadBalancers/outboundRules"
+    }
+  ],
+  "probes": [
+    {
+      "etag": "W/\"65399856-1c78-4b80-9122-542600e3e634\"",
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/probes/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-80",
+      "intervalInSeconds": 5,
+      "loadBalancingRules": [
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/loadBalancingRules/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-80",
+          "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+        }
+      ],
+      "name": "a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-80",
+      "numberOfProbes": 2,
+      "port": 32274,
+      "probeThreshold": 2,
+      "protocol": "Http",
+      "provisioningState": "Succeeded",
+      "requestPath": "/",
+      "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+      "type": "Microsoft.Network/loadBalancers/probes"
+    },
+    {
+      "etag": "W/\"65399856-1c78-4b80-9122-542600e3e634\"",
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/probes/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-443",
+      "intervalInSeconds": 5,
+      "loadBalancingRules": [
+        {
+          "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/loadBalancingRules/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-443",
+          "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+        }
+      ],
+      "name": "a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-443",
+      "numberOfProbes": 2,
+      "port": 31781,
+      "probeThreshold": 2,
+      "protocol": "Https",
+      "provisioningState": "Succeeded",
+      "requestPath": "/",
+      "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+      "type": "Microsoft.Network/loadBalancers/probes"
+    }
+  ],
+  "provisioningState": "Succeeded",
+  "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+  "resourceGuid": "0d84dc24-e549-4800-a374-e07f23841d2b",
+  "sku": {
+    "name": "Standard",
+    "tier": "Regional"
+  },
+  "tags": {
+    "aks-managed-cluster-name": "n8n-production-aks",
+    "aks-managed-cluster-rg": "n8n-production-rg"
+  },
+  "type": "Microsoft.Network/loadBalancers"
+}

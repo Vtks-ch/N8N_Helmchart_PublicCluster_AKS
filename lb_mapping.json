@@ -1,0 +1,24 @@
+{
+  "frontends": [
+    {
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/frontendIPConfigurations/611f6304-b3d7-474a-83dd-7d872681f54a",
+      "name": "611f6304-b3d7-474a-83dd-7d872681f54a"
+    },
+    {
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/frontendIPConfigurations/a97ebc2672eb0420fbe1b4ecb41a7d1b",
+      "name": "a97ebc2672eb0420fbe1b4ecb41a7d1b"
+    }
+  ],
+  "rules": [
+    {
+      "front": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/frontendIPConfigurations/a97ebc2672eb0420fbe1b4ecb41a7d1b",
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/loadBalancingRules/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-80",
+      "name": "a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-80"
+    },
+    {
+      "front": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/frontendIPConfigurations/a97ebc2672eb0420fbe1b4ecb41a7d1b",
+      "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/loadBalancingRules/a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-443",
+      "name": "a97ebc2672eb0420fbe1b4ecb41a7d1b-TCP-443"
+    }
+  ]
+}

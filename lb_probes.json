@@ -1,0 +1,42 @@
+[
+  {
+    "etag": "W/\"27c7de54-73e3-4e12-b00c-6f3c4ad5bda2\"",
+    "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/probes/a2bf22ac1aa4245778605a7ee6392b7f-TCP-80",
+    "intervalInSeconds": 5,
+    "loadBalancingRules": [
+      {
+        "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/loadBalancingRules/a2bf22ac1aa4245778605a7ee6392b7f-TCP-80",
+        "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+      }
+    ],
+    "name": "a2bf22ac1aa4245778605a7ee6392b7f-TCP-80",
+    "numberOfProbes": 2,
+    "port": 32274,
+    "probeThreshold": 2,
+    "protocol": "Http",
+    "provisioningState": "Succeeded",
+    "requestPath": "/",
+    "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+    "type": "Microsoft.Network/loadBalancers/probes"
+  },
+  {
+    "etag": "W/\"27c7de54-73e3-4e12-b00c-6f3c4ad5bda2\"",
+    "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/probes/a2bf22ac1aa4245778605a7ee6392b7f-TCP-443",
+    "intervalInSeconds": 5,
+    "loadBalancingRules": [
+      {
+        "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/loadBalancers/kubernetes/loadBalancingRules/a2bf22ac1aa4245778605a7ee6392b7f-TCP-443",
+        "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus"
+      }
+    ],
+    "name": "a2bf22ac1aa4245778605a7ee6392b7f-TCP-443",
+    "numberOfProbes": 2,
+    "port": 31781,
+    "probeThreshold": 2,
+    "protocol": "Https",
+    "provisioningState": "Succeeded",
+    "requestPath": "/",
+    "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+    "type": "Microsoft.Network/loadBalancers/probes"
+  }
+]

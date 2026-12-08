@@ -1,0 +1,24 @@
+apiVersion: v2
+name: n8n-production
+description: N8N Production Deployment on Azure Kubernetes Service
+type: application
+version: 1.1.0
+appVersion: "2.8.2"
+
+# This chart uses the 8gears community n8n Helm chart as a dependency.
+# helm-values/production-values-secure.yaml overrides the default values.
+dependencies:
+  - name: n8n
+    version: "1.0.14"
+    repository: "oci://8gears.container-registry.com/library"
+    alias: n8n
+
+maintainers:
+  - name: DevOps Team
+    email: devops@example.com
+
+keywords:
+  - n8n
+  - workflow-automation
+  - azure
+  - aks

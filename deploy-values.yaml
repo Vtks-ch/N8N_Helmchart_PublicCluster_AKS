@@ -1,0 +1,470 @@
+# ============================================================================
+# N8N Production Helm Values Configuration (Secure)
+# ============================================================================
+# Reference: 8gears/n8n-helm-chart (pinned in Chart.yaml dependencies)
+# N8N Version: 2.8.2 (stable, released Feb 2026)
+# NOTE: n8n does NOT have an LTS program. Pin to a specific stable version.
+# Check https://hub.docker.com/r/n8nio/n8n/tags for latest stable.
+# SECURITY: Minimum safe version is 2.5.2 due to CVEs disclosed Feb 2026.
+# ============================================================================
+
+# --- Global ---
+image:
+  repository: n8nio/n8n
+  tag: "2.8.2"
+  pullPolicy: IfNotPresent
+
+# Override the full name to avoid N8N_PORT collision with Kubernetes Service Discovery
+fullnameOverride: "n8n-app"
+nameOverride: "n8n-app"
+
+# --- Main N8N Pod ---
+main:
+  # N8N configuration (becomes env vars with N8N_ prefix)
+  config:
+    generic:
+      timezone: "UTC"
+    executions:
+      mode: "queue"
+      timeout: "600"
+      maxPayloadSize: "100"
+    database:
+      type: "postgresdb"
+      postgresdb:
+        ssl: "true"
+    nodes:
+      exclude: ""
+    metrics:
+      enabled: "true"
+      prefix: "n8n_"
+    log:
+      level: "info"
+      output: "console"
+    queue:
+      bull:
+        redis:
+          host: "managed-by-extraEnv"
+          port: "6380"
+
+  # Extra environment variables (MUST be a map for 8gears chart)
+  extraEnv:
+    # Core
+    N8N_PORT:
+      value: "5678"
+    N8N_HOST:
+      valueFrom:
+        configMapKeyRef:
+          name: n8n-config
+          key: n8n-host
+    N8N_PROTOCOL:
+      value: "http"
+    NODE_ENV:
+      value: "production"
+    WEBHOOK_URL:
+      valueFrom:
+        configMapKeyRef:
+          name: n8n-config
+          key: webhook-url
+    N8N_SECURE_COOKIE:
+      value: "false"
+
+    # PostgreSQL (from Key Vault)
+    DB_TYPE:
+      value: "postgresdb"
+    DB_POSTGRESDB_SSL_ENABLED:
+      value: "true"
+    DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED:
+      value: "false"
+    DB_POSTGRESDB_HOST:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: DB_POSTGRESDB_HOST
+    DB_POSTGRESDB_DATABASE:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: DB_POSTGRESDB_DATABASE
+    DB_POSTGRESDB_USER:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: DB_POSTGRESDB_USER
+    DB_POSTGRESDB_PASSWORD:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: DB_POSTGRESDB_PASSWORD
+
+    # Encryption key from Key Vault
+    N8N_ENCRYPTION_KEY:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: N8N_ENCRYPTION_KEY
+
+    # Queue/Redis (n8n 2.x env var names)
+    QUEUE_BULL_REDIS_HOST:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: REDIS_HOST
+    QUEUE_BULL_REDIS_PORT:
+      value: "6380"
+    QUEUE_BULL_REDIS_PASSWORD:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: REDIS_PASSWORD
+    QUEUE_BULL_REDIS_TLS:
+      value: "true"
+
+    # Binary data storage — S3
+    # Production target: S3-backed binary storage.
+    # To enable S3: (1) populate Key Vault secret 'n8n-license-key' with a valid
+    # Enterprise license key, (2) change N8N_DEFAULT_BINARY_DATA_MODE to 's3'
+    # in ALL THREE sections (main / worker / webhook) below, then run helm upgrade.
+    N8N_LICENSE_ACTIVATION_KEY:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: N8N_LICENSE_KEY
+          optional: true
+    N8N_DEFAULT_BINARY_DATA_MODE:
+      value: "filesystem"
+    N8N_EXTERNAL_STORAGE_S3_BUCKET_NAME:
+      valueFrom:
+        configMapKeyRef:
+          name: n8n-config
+          key: s3-bucket-name
+    N8N_EXTERNAL_STORAGE_S3_BUCKET_REGION:
+      valueFrom:
+        configMapKeyRef:
+          name: n8n-config
+          key: s3-bucket-region
+    N8N_EXTERNAL_STORAGE_S3_ACCESS_KEY:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: S3_ACCESS_KEY
+    N8N_EXTERNAL_STORAGE_S3_ACCESS_SECRET:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: S3_SECRET_KEY
+
+    # Task runners (recommended for n8n 2.x security)
+    N8N_RUNNERS_MODE:
+      value: "internal"
+
+    # Disable external modules for security
+    N8N_COMMUNITY_PACKAGES_ENABLED:
+      value: "false"
+
+  # Pod annotations for Prometheus scraping
+  podAnnotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "5678"
+    prometheus.io/path: "/metrics"
+
+  # Security Context
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    fsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+
+  securityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: false
+    runAsNonRoot: true
+    runAsUser: 1000
+    capabilities:
+      drop:
+        - ALL
+
+  # Resource Limits (1:2 ratio for predictable performance)
+  resources:
+    limits:
+      cpu: 2000m
+      memory: 2Gi
+    requests:
+      cpu: 1000m
+      memory: 1Gi
+
+  # Replicas
+  replicaCount: 2
+
+  # Persistence (Azure Files for shared access across pods)
+  persistence:
+    enabled: true
+    storageClass: "azurefile"
+    size: 10Gi
+    accessModes:
+      - ReadWriteMany
+
+  # Service Account
+  serviceAccount:
+    create: true
+    name: n8n
+    # NOTE: Set the actual client ID via --set or a separate override file.
+    # Helm does NOT resolve shell variables like ${AZURE_CLIENT_ID}.
+    annotations: {}
+
+  # Service
+  service:
+    type: ClusterIP
+    port: 5678
+
+  # Health Checks (n8n 2.x uses /healthz)
+  livenessProbe:
+    httpGet:
+      path: /healthz
+      port: 5678
+    initialDelaySeconds: 30
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 5
+
+  readinessProbe:
+    httpGet:
+      path: /healthz
+      port: 5678
+    initialDelaySeconds: 15
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3
+
+  # Pod Anti-Affinity (spread across nodes)
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 100
+          podAffinityTerm:
+            labelSelector:
+              matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                    - n8n
+            topologyKey: kubernetes.io/hostname
+
+  tolerations: []
+
+  # NOTE: Only use nodeSelector if you have labeled nodes.
+  # Run: kubectl label nodes <node-name> workload=n8n
+  # Uncomment below if nodes are labeled:
+  # nodeSelector:
+  #   workload: n8n
+
+  # No CSI mount required for runtime; app reads from Kubernetes Secret keyvault-n8n-secrets
+  extraVolumeMounts: []
+
+  extraVolumes: []
+
+# --- Ingress ---
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    # cert-manager.io/cluster-issuer: letsencrypt-prod # Disable domain-based TLS
+    # nginx.ingress.kubernetes.io/ssl-redirect: "true" # Disable SSL redirect for IP access
+    nginx.ingress.kubernetes.io/limit-rps: "100"
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+  hosts:
+    # For testing with a temporary public IP. Switch back to private/internal by
+    # setting the ingress-nginx service annotation service.beta.kubernetes.io/azure-load-balancer-internal: "true"
+    # and updating this host to your private DNS. Current test IP:
+    - host: "128.203.185.96.nip.io"
+      paths: ["/"]
+  tls: []
+  #  - secretName: n8n-tls
+  #    hosts:
+  #      - "20.118.0.231"
+
+# --- Workers (Queue Mode) ---
+worker:
+  enabled: true
+  replicaCount: 3
+  livenessProbe: ~
+  readinessProbe: ~
+  extraEnv:
+    DB_TYPE:
+      value: "postgresdb"
+    DB_POSTGRESDB_SSL_ENABLED:
+      value: "true"
+    DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED:
+      value: "false"
+    N8N_ENCRYPTION_KEY:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: N8N_ENCRYPTION_KEY
+    DB_POSTGRESDB_HOST:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: DB_POSTGRESDB_HOST
+    DB_POSTGRESDB_DATABASE:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: DB_POSTGRESDB_DATABASE
+    DB_POSTGRESDB_USER:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: DB_POSTGRESDB_USER
+    DB_POSTGRESDB_PASSWORD:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: DB_POSTGRESDB_PASSWORD
+    QUEUE_BULL_REDIS_HOST:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: REDIS_HOST
+    QUEUE_BULL_REDIS_PORT:
+      value: "6380"
+    QUEUE_BULL_REDIS_PASSWORD:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: REDIS_PASSWORD
+    QUEUE_BULL_REDIS_TLS:
+      value: "true"
+    # Production target: S3-backed binary storage.
+    # To enable S3: (1) populate Key Vault secret 'n8n-license-key' with a valid
+    # Enterprise license key, (2) change N8N_DEFAULT_BINARY_DATA_MODE to 's3'
+    # in ALL THREE sections (main / worker / webhook), then run helm upgrade.
+    N8N_LICENSE_ACTIVATION_KEY:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: N8N_LICENSE_KEY
+          optional: true
+    N8N_DEFAULT_BINARY_DATA_MODE:
+      value: "filesystem"
+    N8N_EXTERNAL_STORAGE_S3_BUCKET_NAME:
+      valueFrom:
+        configMapKeyRef:
+          name: n8n-config
+          key: s3-bucket-name
+    N8N_EXTERNAL_STORAGE_S3_BUCKET_REGION:
+      valueFrom:
+        configMapKeyRef:
+          name: n8n-config
+          key: s3-bucket-region
+    N8N_EXTERNAL_STORAGE_S3_ACCESS_KEY:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: S3_ACCESS_KEY
+    N8N_EXTERNAL_STORAGE_S3_ACCESS_SECRET:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: S3_SECRET_KEY
+    N8N_SECURE_COOKIE:
+      value: "false"
+  resources:
+    limits:
+      cpu: 1500m
+      memory: 1Gi
+    requests:
+      cpu: 500m
+      memory: 512Mi
+
+# Webhook handler
+webhook:
+  enabled: true
+  replicaCount: 2
+  extraEnv:
+    DB_TYPE:
+      value: "postgresdb"
+    DB_POSTGRESDB_SSL_ENABLED:
+      value: "true"
+    DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED:
+      value: "false"
+    N8N_ENCRYPTION_KEY:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: N8N_ENCRYPTION_KEY
+    DB_POSTGRESDB_HOST:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: DB_POSTGRESDB_HOST
+    DB_POSTGRESDB_DATABASE:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: DB_POSTGRESDB_DATABASE
+    DB_POSTGRESDB_USER:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: DB_POSTGRESDB_USER
+    DB_POSTGRESDB_PASSWORD:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: DB_POSTGRESDB_PASSWORD
+    QUEUE_BULL_REDIS_HOST:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: REDIS_HOST
+    QUEUE_BULL_REDIS_PORT:
+      value: "6380"
+    QUEUE_BULL_REDIS_PASSWORD:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: REDIS_PASSWORD
+    QUEUE_BULL_REDIS_TLS:
+      value: "true"
+    # Production target: S3-backed binary storage.
+    # To enable S3: (1) populate Key Vault secret 'n8n-license-key' with a valid
+    # Enterprise license key, (2) change N8N_DEFAULT_BINARY_DATA_MODE to 's3'
+    # in ALL THREE sections (main / worker / webhook), then run helm upgrade.
+    N8N_LICENSE_ACTIVATION_KEY:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: N8N_LICENSE_KEY
+          optional: true
+    N8N_DEFAULT_BINARY_DATA_MODE:
+      value: "filesystem"
+    N8N_EXTERNAL_STORAGE_S3_BUCKET_NAME:
+      valueFrom:
+        configMapKeyRef:
+          name: n8n-config
+          key: s3-bucket-name
+    N8N_EXTERNAL_STORAGE_S3_BUCKET_REGION:
+      valueFrom:
+        configMapKeyRef:
+          name: n8n-config
+          key: s3-bucket-region
+    N8N_EXTERNAL_STORAGE_S3_ACCESS_KEY:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: S3_ACCESS_KEY
+    N8N_EXTERNAL_STORAGE_S3_ACCESS_SECRET:
+      valueFrom:
+        secretKeyRef:
+          name: keyvault-n8n-secrets
+          key: S3_SECRET_KEY
+    N8N_SECURE_COOKIE:
+      value: "false"
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi

@@ -1,0 +1,71 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 9,
+            "eventTime": null,
+            "firstTimestamp": "2026-02-19T09:24:09Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Service",
+                "name": "ingress-nginx-controller",
+                "namespace": "ingress-nginx",
+                "resourceVersion": "46257",
+                "uid": "91b1e0dd-c91f-42f0-9f36-2509ce537c9c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-02-19T11:31:09Z",
+            "message": "Ensuring load balancer",
+            "metadata": {
+                "creationTimestamp": "2026-02-19T11:28:26Z",
+                "name": "ingress-nginx-controller.18959b8af6a7bff2",
+                "namespace": "ingress-nginx",
+                "resourceVersion": "47013",
+                "uid": "beedc952-e5b0-4c70-b6f1-a9ad0301cce5"
+            },
+            "reason": "EnsuringLoadBalancer",
+            "reportingComponent": "service-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "service-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 6,
+            "eventTime": null,
+            "firstTimestamp": "2026-02-19T11:28:30Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Service",
+                "name": "ingress-nginx-controller",
+                "namespace": "ingress-nginx",
+                "resourceVersion": "46257",
+                "uid": "91b1e0dd-c91f-42f0-9f36-2509ce537c9c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-02-19T11:31:10Z",
+            "message": "Error syncing load balancer: failed to ensure load balancer: findMatchedPIPByLoadBalancerIP: cannot find public IP with IP address 52.176.17.174 in resource group mc_n8n-production-rg_n8n-production-aks_centralus",
+            "metadata": {
+                "creationTimestamp": "2026-02-19T11:28:30Z",
+                "name": "ingress-nginx-controller.1895a253fa8382fb",
+                "namespace": "ingress-nginx",
+                "resourceVersion": "47023",
+                "uid": "93e57bfd-878a-45b8-b967-72217d709fec"
+            },
+            "reason": "SyncLoadBalancerFailed",
+            "reportingComponent": "service-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "service-controller"
+            },
+            "type": "Warning"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

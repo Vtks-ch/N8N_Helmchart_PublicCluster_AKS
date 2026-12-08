@@ -1,0 +1,48 @@
+[
+  {
+    "access": "Allow",
+    "destinationAddressPrefixes": [
+      "128.203.185.96",
+      "172.169.81.211"
+    ],
+    "destinationPortRanges": [
+      "443",
+      "80"
+    ],
+    "direction": "Inbound",
+    "etag": "W/\"8a75a8da-5324-43df-a690-050bbe36462e\"",
+    "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/networkSecurityGroups/aks-agentpool-54523909-nsg/securityRules/k8s-azure-lb_allow_IPv4_556f7044ec033071ec0dfcf7cd85bc93",
+    "name": "k8s-azure-lb_allow_IPv4_556f7044ec033071ec0dfcf7cd85bc93",
+    "priority": 500,
+    "protocol": "Tcp",
+    "provisioningState": "Succeeded",
+    "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+    "sourceAddressPrefix": "Internet",
+    "sourceAddressPrefixes": [],
+    "sourcePortRange": "*",
+    "sourcePortRanges": [],
+    "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+  },
+  {
+    "access": "Allow",
+    "destinationAddressPrefix": "128.203.185.96",
+    "destinationAddressPrefixes": [],
+    "destinationPortRanges": [
+      "80",
+      "443"
+    ],
+    "direction": "Inbound",
+    "etag": "W/\"8a75a8da-5324-43df-a690-050bbe36462e\"",
+    "id": "/subscriptions/6ed8299e-7f37-4e6b-a911-4de85a283891/resourceGroups/mc_n8n-production-rg_n8n-production-aks_centralus/providers/Microsoft.Network/networkSecurityGroups/aks-agentpool-54523909-nsg/securityRules/Allow-n8n-HTTP-HTTPS-StaticIP",
+    "name": "Allow-n8n-HTTP-HTTPS-StaticIP",
+    "priority": 400,
+    "protocol": "Tcp",
+    "provisioningState": "Succeeded",
+    "resourceGroup": "mc_n8n-production-rg_n8n-production-aks_centralus",
+    "sourceAddressPrefix": "Internet",
+    "sourceAddressPrefixes": [],
+    "sourcePortRange": "*",
+    "sourcePortRanges": [],
+    "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+  }
+]
