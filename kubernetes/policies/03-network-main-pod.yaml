@@ -1,0 +1,82 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: network-policy-n8n-main
+  namespace: n8n
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: n8n-app
+      app.kubernetes.io/type: master
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # From Ingress Controller
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 5678
+    # From worker pods
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: n8n-app
+              app.kubernetes.io/type: worker
+      ports:
+        - protocol: TCP
+          port: 5678
+    # From webhook pods
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: n8n-app
+              app.kubernetes.io/type: webhook
+      ports:
+        - protocol: TCP
+          port: 5678
+    # From Prometheus (monitoring namespace)
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: monitoring
+      ports:
+        - protocol: TCP
+          port: 5678
+  egress:
+    # DNS resolution
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # To EXTERNAL Azure Database for PostgreSQL (port 5432)
+    # Azure PaaS services resolve via DNS — allow all TCP 5432 egress
+    # Alternatively, restrict to specific Azure IP ranges for your region
+    - ports:
+        - protocol: TCP
+          port: 5432
+    # To EXTERNAL Azure Cache for Redis (port 6380 = SSL)
+    - ports:
+        - protocol: TCP
+          port: 6380
+    # To external HTTPS services (webhooks, APIs, etc.)
+    - ports:
+        - protocol: TCP
+          port: 443
+        - protocol: TCP
+          port: 80
+    # To worker pods
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: n8n-app
+              app.kubernetes.io/type: worker
+      ports:
+        - protocol: TCP
+          port: 5678

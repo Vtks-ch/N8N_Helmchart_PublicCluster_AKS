@@ -1,0 +1,55 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: network-policy-n8n-worker
+  namespace: n8n
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: n8n-app
+      app.kubernetes.io/type: worker
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # From main N8N pod only
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: n8n-app
+              app.kubernetes.io/type: master
+      ports:
+        - protocol: TCP
+          port: 5678
+  egress:
+    # DNS resolution
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # To EXTERNAL Azure PostgreSQL
+    - ports:
+        - protocol: TCP
+          port: 5432
+    # To EXTERNAL Azure Redis (SSL)
+    - ports:
+        - protocol: TCP
+          port: 6380
+    # To external HTTPS services (webhooks, APIs)
+    - ports:
+        - protocol: TCP
+          port: 443
+        - protocol: TCP
+          port: 80
+    # To main pod
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: n8n-app
+              app.kubernetes.io/type: master
+      ports:
+        - protocol: TCP
+          port: 5678

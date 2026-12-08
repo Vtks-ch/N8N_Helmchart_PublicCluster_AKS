@@ -1,0 +1,154 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-pod-security
+spec:
+  validationFailureAction: audit
+  rules:
+    - name: "require-non-root"
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - n8n
+      validate:
+        message: "Container must run as non-root"
+        pattern:
+          spec:
+            containers:
+              - securityContext:
+                  runAsNonRoot: true
+    - name: "require-resource-limits"
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - n8n
+      validate:
+        message: "CPU and memory limits must be set"
+        pattern:
+          spec:
+            containers:
+              - resources:
+                  limits:
+                    cpu: "?*"
+                    memory: "?*"
+                  requests:
+                    cpu: "?*"
+                    memory: "?*"
+    - name: "require-readiness-probe"
+      match:
+        any:
+          - resources:
+              kinds:
+                - Deployment
+                - StatefulSet
+              namespaces:
+                - n8n
+      validate:
+        message: "Readiness probe must be defined"
+        pattern:
+          spec:
+            template:
+              spec:
+                containers:
+                  - readinessProbe:
+                      timeoutSeconds: "?*"
+    - name: "require-liveness-probe"
+      match:
+        any:
+          - resources:
+              kinds:
+                - Deployment
+                - StatefulSet
+              namespaces:
+                - n8n
+      validate:
+        message: "Liveness probe must be defined"
+        pattern:
+          spec:
+            template:
+              spec:
+                containers:
+                  - livenessProbe:
+                      timeoutSeconds: "?*"
+    - name: "restrict-image-registry"
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - n8n
+      validate:
+        message: "Image must be from approved registry"
+        pattern:
+          spec:
+            containers:
+              - image: "n8nio/n8n:*|postgres:*|redis:*|alpine:*"
+    - name: "require-security-context"
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - n8n
+      validate:
+        message: "Security context must be defined"
+        pattern:
+          spec:
+            securityContext:
+              runAsNonRoot: true
+              fsGroup: "?*"
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: restrict-privileged-containers
+spec:
+  validationFailureAction: enforce
+  rules:
+    - name: "privileged-containers"
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - n8n
+      validate:
+        message: "Privileged containers are not allowed"
+        pattern:
+          spec:
+            containers:
+              - securityContext:
+                  privileged: false
+                  allowPrivilegeEscalation: false
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-read-only-filesystem
+spec:
+  validationFailureAction: audit
+  rules:
+    - name: "read-only-filesystem"
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - n8n
+      validate:
+        message: "Read-only root filesystem is recommended"
+        pattern:
+          spec:
+            containers:
+              - securityContext:
+                  readOnlyRootFilesystem: true

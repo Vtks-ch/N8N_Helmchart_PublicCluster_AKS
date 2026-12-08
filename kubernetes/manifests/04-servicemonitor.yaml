@@ -1,0 +1,41 @@
+# ============================================================================
+# ServiceMonitors for Prometheus
+# ============================================================================
+# NOTE: Only n8n pods are monitored here. PostgreSQL and Redis are EXTERNAL
+# Azure managed services — monitor them via Azure Monitor, not ServiceMonitor.
+# ============================================================================
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: n8n
+  namespace: n8n
+  labels:
+    app: n8n
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: n8n-app
+      app.kubernetes.io/type: master
+  endpoints:
+    - port: http
+      interval: 30s
+      path: /metrics
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: n8n-worker
+  namespace: n8n
+  labels:
+    app: n8n-worker
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: n8n-app
+      app.kubernetes.io/type: worker
+  endpoints:
+    - port: http
+      interval: 30s
+      path: /metrics
